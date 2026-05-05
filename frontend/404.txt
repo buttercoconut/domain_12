@@ -1,0 +1,4 @@
+# frontend/404.txt
+404 - Page Not Found
+
+The requested page does not exist.

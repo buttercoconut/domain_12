@@ -1,0 +1,4 @@
+# frontend/500.txt
+500 - Internal Server Error
+
+An unexpected error occurred. Please try again later.

@@ -1,0 +1,54 @@
+# frontend/index.html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>건강 정보 서비스</title>
+    <style>
+        body {font-family: Arial, sans-serif; margin: 20px;}
+        h1 {color: #2c3e50;}
+        form {margin-top: 20px;}
+        label {display: block; margin-top: 10px;}
+        input, button {padding: 5px; margin-top: 5px;}
+        #result {margin-top: 20px; white-space: pre-wrap; background: #f8f8f8; padding: 10px; border: 1px solid #ddd;}
+    </style>
+</head>
+<body>
+    <h1>건강 정보 서비스</h1>
+    <form id="planForm">
+        <label>이름: <input type="text" id="name" required></label>
+        <label>이메일: <input type="email" id="email" required></label>
+        <label>나이: <input type="number" id="age" min="0"></label>
+        <label>성별: <input type="text" id="gender"></label>
+        <button type="submit">건강 계획 생성</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        const form = document.getElementById('planForm');
+        const resultDiv = document.getElementById('result');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const user = {
+                id: 1,
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                age: parseInt(document.getElementById('age').value) || null,
+                gender: document.getElementById('gender').value || null
+            };
+            try {
+                const res = await fetch('/health-plan/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(user)
+                });
+                const data = await res.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (err) {
+                resultDiv.textContent = 'Error: ' + err.message;
+            }
+        });
+    </script>
+</body>
+</html>
